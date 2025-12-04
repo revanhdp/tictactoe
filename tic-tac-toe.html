@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mainkan Tic Tac Toe - Permainan klasik 3x3 dengan desain modern">
+    <title>Tic Tac Toe - Game Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tic Tac Toe Specific Styles */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-sm);
+            margin: var(--spacing-lg) 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            font-size: 3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .cell:hover:not(.taken)::before {
+            opacity: 0.1;
+        }
+
+        .cell:hover:not(.taken) {
+            border-color: var(--accent-purple);
+            transform: scale(1.05);
+        }
+
+        .cell.taken {
+            cursor: not-allowed;
+        }
+
+        .cell.x {
+            color: var(--accent-blue);
+            animation: popIn 0.3s ease;
+        }
+
+        .cell.o {
+            color: var(--accent-pink);
+            animation: popIn 0.3s ease;
+        }
+
+        .cell.winner {
+            background: var(--primary-gradient);
+            animation: winPulse 0.6s ease infinite;
+        }
+
+        .status.win {
+            background: var(--success-gradient);
+            animation: pulse 1s ease infinite;
+            font-size: 1.8rem;
+        }
+
+        .status.draw {
+            background: var(--secondary-gradient);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes winPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: var(--spacing-lg);
+            gap: var(--spacing-sm);
+        }
+
+        .player-indicator {
+            flex: 1;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all var(--transition-normal);
+        }
+
+        .player-indicator.active {
+            border-color: var(--accent-purple);
+            background: rgba(102, 126, 234, 0.1);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .player-indicator .symbol {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .player-indicator .label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            ← Kembali ke Menu
+        </a>
+        
+        <div class="game-container">
+            <h1 class="game-title">Tic Tac Toe</h1>
+            
+            <div class="game-info">
+                <div class="player-indicator active" id="playerX">
+                    <span class="symbol">❌</span>
+                    <span class="label">Pemain X</span>
+                </div>
+                <div class="player-indicator" id="playerO">
+                    <span class="symbol">⭕</span>
+                    <span class="label">Pemain O</span>
+                </div>
+            </div>
+            
+            <div class="status" id="status">
+                Giliran Pemain X
+            </div>
+            
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            
+            <button class="reset-btn" id="resetBtn">
+                🔄 Main Lagi
+            </button>
+        </div>
+    </div>
+    
+    <script src="tic-tac-toe.js"></script>
+</body>
+</html>
